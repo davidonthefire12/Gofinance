@@ -78,7 +78,7 @@ func loadConfig() config {
 		sbURL:   strings.TrimRight(os.Getenv("SUPABASE_URL"), "/"),
 		sbKey:   os.Getenv("SUPABASE_KEY"),
 		table:   env("SUPABASE_TABLE", "transactions"),
-		selfURL: strings.TrimRight(env("KEEPALIVE_URL", os.Getenv("RENDER_EXTERNAL_URL")), "/"),
+		selfURL: strings.TrimRight(os.Getenv("KEEPALIVE_URL"), "/"),
 	}
 	if c.sbURL == "" || c.sbKey == "" || c.pin == "" {
 		log.Fatal("SUPABASE_URL, SUPABASE_KEY and APP_PIN are required")
